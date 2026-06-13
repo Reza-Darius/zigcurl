@@ -19,9 +19,8 @@ pub fn main(init: std.process.Init) !void {
     }
 
     const addr = args[1];
-    const n_alloc = 100;
-    const allocation = try init.gpa.alloc(u8, n_alloc);
-    defer init.gpa.free(allocation);
+    const n_alloc = 1000;
+    const allocation = try init.arena.allocator().alloc(u8, n_alloc);
     var response: Response = .{ .data = allocation.ptr, .nbytes = 0 };
 
     const handle: *curl.CURL = curl.curl_easy_init() orelse return error.CurlInitError;
