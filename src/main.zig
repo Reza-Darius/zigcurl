@@ -1,6 +1,5 @@
 const std = @import("std");
 const curl = @import("curl");
-const zigcurl = @import("zigcurl");
 
 const Io = std.Io;
 const Allocator = std.mem.Allocator;
